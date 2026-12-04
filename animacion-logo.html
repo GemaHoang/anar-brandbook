@@ -1,0 +1,175 @@
+<title>anar · Logo animado</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: one big stage with the living lockup, then the mark on its real surfaces, then the four beats of the conversation. */
+:root{
+  --bg:#F2F0EA; --surface:#FFFDF7; --fg:#141414; --muted:#5B5A55; --line:rgba(20,20,20,.12);
+  --b1:#F0BD00; --b2:#FFD60A; --b3:#FFE45C; --b4:#FFDB2E;
+  --paper:#FFFDF7; --ink:#141414; --amber:#FFD60A;
+  --display:'Outfit', 'Trebuchet MS', Arial, sans-serif;
+  --text:'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141414;--surface:#1F1E1C;--fg:#FFFDF7;--muted:#A9A79F;--line:rgba(255,253,247,.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141414;--surface:#1F1E1C;--fg:#FFFDF7;--muted:#A9A79F;--line:rgba(255,253,247,.12);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.lede{color:var(--muted);max-width:52ch;margin:0}
+
+/* Stage */
+.stage{background:var(--paper);border-radius:20px;aspect-ratio:16/9;max-width:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:500 14px/1 var(--text);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+button:hover{border-color:var(--fg)}
+button:focus-visible{outline:2px solid var(--b1);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.timeline{flex:1 1 220px;min-width:0;height:4px;background:var(--line);border-radius:2px;position:relative}
+.timeline i{position:absolute;left:0;top:0;bottom:0;background:var(--b1);border-radius:2px;width:0}
+.time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:5ch;text-align:right}
+
+/* Logo */
+.lockup{display:flex;align-items:center;gap:calc(var(--u)*0.9)}
+.mark{display:flex;align-items:center;gap:calc(var(--u)*0.28);height:calc(var(--u)*4.2)}
+.bar{width:var(--u);border-radius:999px;height:calc(var(--u)*3)}
+.bar:nth-child(1){background:var(--b1)}.bar:nth-child(2){background:var(--b2)}.bar:nth-child(3){background:var(--b3)}.bar:nth-child(4){background:var(--b4)}
+.word{font-family:var(--display);font-weight:300;font-size:calc(var(--u)*3.6);line-height:1;letter-spacing:.01em;color:var(--ink);transform:translateY(-6%)}
+.stage .lockup{--u:clamp(14px,3.4vw,34px)}
+.symbol-only .word{display:none}
+
+/* Surfaces */
+.surfaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.tile{border-radius:16px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;max-width:100%}
+.tile.ink{background:var(--ink)} .tile.ink .word{color:var(--paper)}
+.tile.amber{background:var(--surface)}
+.avatar{width:58%;aspect-ratio:1;border-radius:24%;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.avatar.round{border-radius:50%;background:var(--amber)}
+.avatar.round .bar{background:var(--ink)!important}
+.cap{font-size:13px;color:var(--muted);margin:8px 0 0}
+
+/* Beats */
+h2{font-family:var(--display);font-weight:500;font-size:22px;margin:0 0 14px}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--line)}
+.beat{padding:16px 16px 4px 0;min-width:0}
+.beat .t{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.beat h3{font-family:var(--display);font-weight:500;font-size:18px;margin:4px 0 6px}
+.beat p{margin:0;color:var(--muted);max-width:34ch}
+.beat.on h3{color:var(--fg)}
+.beat.on .t{color:var(--fg)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;color:var(--muted);font-size:14px}
+.specs b{display:block;color:var(--fg);font-weight:500}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">anar · Identidad en movimiento</p>
+      <h1>Barras que conversan</h1>
+    </div>
+    <p class="lede">Las cuatro barras son dos voces. La pareja de la izquierda pregunta, la de la derecha responde, y al final se ponen de acuerdo en el logo.</p>
+  </header>
+
+  <section aria-label="Logo animado">
+    <div class="stage" id="stage">
+      <div class="lockup" role="img" aria-label="Logo de anar: cuatro barras en tonos canario y la palabra anar">
+        <div class="mark"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        <span class="word">anar</span>
+      </div>
+    </div>
+    <div class="controls" style="margin-top:14px">
+      <button id="play" aria-pressed="false">Pausar</button>
+      <button id="restart">Repetir</button>
+      <button id="symbol" aria-pressed="false">Solo símbolo</button>
+      <div class="timeline" aria-hidden="true"><i id="prog"></i></div>
+      <span class="time" id="time">0.0 s</span>
+    </div>
+  </section>
+
+  <section aria-label="En sus superficies">
+    <h2>En sus superficies</h2>
+    <div class="surfaces">
+      <div>
+        <div class="tile ink"><div class="lockup" style="--u:clamp(9px,1.5vw,15px)"><div class="mark"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></div><span class="word">anar</span></div></div>
+        <p class="cap">Sobre tinta · cierre de vídeo, presentaciones</p>
+      </div>
+      <div>
+        <div class="tile amber"><div class="avatar"><div class="lockup" style="--u:clamp(8px,1.2vw,13px)"><div class="mark"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></div></div></div></div>
+        <p class="cap">Avatar · LinkedIn, Instagram</p>
+      </div>
+      <div>
+        <div class="tile amber"><div class="avatar round"><div class="lockup" style="--u:clamp(8px,1.2vw,13px)"><div class="mark"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></div></div></div></div>
+        <p class="cap">Avatar redondo · canario y tinta</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="La conversación paso a paso">
+    <h2>La conversación, paso a paso</h2>
+    <div class="beats" id="beats">
+      <div class="beat" data-from="0" data-to="0.7"><span class="t">0,0 – 0,7 s</span><h3>Escucha</h3><p>El logo en reposo, tal como se ve impreso.</p></div>
+      <div class="beat" data-from="0.7" data-to="2.2"><span class="t">0,7 – 2,2 s</span><h3>Pregunta</h3><p>Hablan las dos barras de la izquierda; las otras bajan y escuchan.</p></div>
+      <div class="beat" data-from="2.2" data-to="3.5"><span class="t">2,2 – 3,5 s</span><h3>Respuesta</h3><p>Ahora responden las de la derecha, con su propio ritmo.</p></div>
+      <div class="beat" data-from="3.5" data-to="6.4"><span class="t">3,5 – 6,4 s</span><h3>Acuerdo</h3><p>Un último intercambio a la vez y todas vuelven a su altura: el logo.</p></div>
+    </div>
+  </section>
+
+  <section aria-label="Especificaciones" class="specs">
+    <div><b>Duración</b>6,4 s en bucle; 4,6 s sin la pausa final</div>
+    <div><b>Movimiento</b>Solo altura, desde el centro. Ancho, color y separación fijos</div>
+    <div><b>Curva</b>Suave al entrar y al salir, sin rebotes</div>
+    <div><b>Movimiento reducido</b>Se muestra el logo quieto</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const T = 6.4;
+  // Height of each bar over time, as a share of the tallest resting bar.
+  const K = [
+    [[0,.74],[.7,.74],[.9,.55],[1.08,.95],[1.26,.6],[1.44,1.0],[1.64,.68],[1.86,.92],[2.1,.46],[2.3,.4],[3.45,.42],[3.62,.72],[3.8,.5],[3.98,.86],[4.2,.62],[4.6,.74],[T,.74]],
+    [[0,1],[.7,1],[.9,.72],[1.08,1.12],[1.28,.8],[1.46,1.15],[1.66,.76],[1.9,1.05],[2.12,.5],[2.3,.45],[3.45,.48],[3.62,.86],[3.8,.62],[3.98,1.06],[4.2,.8],[4.6,1],[T,1]],
+    [[0,.84],[.7,.84],[.95,.45],[2.15,.45],[2.33,.92],[2.52,.6],[2.7,1.06],[2.9,.7],[3.1,.96],[3.3,.64],[3.5,.76],[3.68,.55],[3.88,.96],[4.12,.7],[4.6,.84],[T,.84]],
+    [[0,.82],[.7,.82],[.95,.42],[2.2,.42],[2.38,.7],[2.57,1.0],[2.76,.55],[2.96,.86],[3.16,.6],[3.36,.9],[3.55,.6],[3.74,.82],[3.94,.64],[4.18,.9],[4.6,.82],[T,.82]]
+  ];
+  const ease = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+  function h(k,t){
+    for(let i=0;i<k.length-1;i++){
+      const [t0,v0]=k[i],[t1,v1]=k[i+1];
+      if(t>=t0&&t<=t1){return v0+(v1-v0)*ease((t-t0)/(t1-t0||1));}
+    }
+    return k[k.length-1][1];
+  }
+  const marks=[...document.querySelectorAll('.mark')];
+  const beats=[...document.querySelectorAll('.beat')];
+  const prog=document.getElementById('prog'), time=document.getElementById('time');
+  const playBtn=document.getElementById('play');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing=!reduce, t=0, last=null;
+
+  function render(){
+    marks.forEach(m=>{
+      const bars=m.children;
+      for(let i=0;i<4;i++) bars[i].style.height=`calc(var(--u) * ${(h(K[i],t)*3.4).toFixed(3)})`;
+    });
+    prog.style.width=(t/T*100)+'%';
+    time.textContent=t.toFixed(1)+' s';
+    beats.forEach(b=>b.classList.toggle('on', t>=+b.dataset.from && t<+b.dataset.to));
+  }
+  function frame(now){
+    if(playing){ if(last!==null){ t=(t+(now-last)/1000)%T; } last=now; render(); }
+    else last=null;
+    requestAnimationFrame(frame);
+  }
+  function setPlay(p){ playing=p; playBtn.textContent=p?'Pausar':'Reproducir'; playBtn.setAttribute('aria-pressed', String(!p)); }
+  playBtn.addEventListener('click',()=>setPlay(!playing));
+  document.getElementById('restart').addEventListener('click',()=>{t=0;render();setPlay(true);});
+  const sym=document.getElementById('symbol');
+  sym.addEventListener('click',()=>{const on=document.getElementById('stage').classList.toggle('symbol-only');sym.setAttribute('aria-pressed',String(on));});
+  setPlay(playing); render(); requestAnimationFrame(frame);
+})();
+</script>
